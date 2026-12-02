@@ -1,0 +1,3 @@
+# Compatibility pins used while resolving the five direct dependencies.
+starlette==0.52.1
+httpx==0.28.1

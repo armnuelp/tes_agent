@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Vehicle Telemetry</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">FLEET / LIVE TELEMETRY</p>
+        <h1>Vehicle monitoring</h1>
+        <p class="subtitle">A focused view of power, motion and thermal health.</p>
+      </div>
+      <div class="connection" aria-live="polite"><span id="connection-dot"></span><span id="connection-label">Connecting</span></div>
+    </header>
+
+    <section class="toolbar" aria-label="Vehicle selection">
+      <label for="vehicle-select">Selected vehicle</label>
+      <select id="vehicle-select"></select>
+      <span class="last-update" id="last-update">Waiting for telemetry</span>
+    </section>
+
+    <section class="fleet-grid" id="fleet-grid" aria-label="Fleet status"></section>
+
+    <section class="metrics" aria-label="Current vehicle metrics">
+      <article class="metric"><span>Voltage</span><strong id="voltage">—</strong><small>volts</small></article>
+      <article class="metric"><span>Current</span><strong id="current">—</strong><small>amps</small></article>
+      <article class="metric"><span>Power</span><strong id="power">—</strong><small>watts</small></article>
+      <article class="metric"><span>RPM</span><strong id="rpm">—</strong><small>revolutions / min</small></article>
+      <article class="metric metric-wide"><span>Temperature</span><strong id="temperature">—</strong><small>celsius</small></article>
+      <article class="metric"><span>Cumulative energy</span><strong id="energy_wh">—</strong><small>Wh · observed intervals</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head"><div><p class="eyebrow">SIGNAL HISTORY</p><h2>Power & temperature</h2><p class="chart-caption" id="chart-caption">Collecting samples</p></div><span class="chart-key"><i class="power-key"></i> Power <i class="temp-key"></i> Temp</span></div>
+        <canvas id="chart" width="1000" height="300" aria-label="Power and temperature chart"></canvas>
+        <p class="empty" id="chart-empty">Telemetry will draw here after the first reading.</p>
+      </article>
+      <aside class="panel alerts-panel"><div class="panel-head"><div><p class="eyebrow">EVENTS</p><h2>Alert history</h2></div></div><div id="alerts" class="alerts"></div></aside>
+    </section>
+
+    <footer><span>Local-first · SQLite persistence · WebSocket stream</span><span id="coordinates">GPS —</span></footer>
+  </main>
+  <script src="/static/dashboard.js" defer></script>
+</body>
+</html>
