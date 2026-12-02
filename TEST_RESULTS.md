@@ -6,7 +6,7 @@ These are observed results, not projected output.
 ## Automated suite
 
 ```text
-Command: .venv/bin/python -W default -m unittest discover -s tests -q
+Command: .venv/bin/python -m unittest discover -s tests -v
 Result: 34 tests passed; exit 0
 ```
 
